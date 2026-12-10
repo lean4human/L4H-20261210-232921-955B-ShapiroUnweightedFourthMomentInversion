@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-232921-955B-ShapiroUnweightedFourthMomentInversion",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "In the inversion part of Outlook item 1, Shapiro asks whether the unweighted fourth moment, together with Laplacian and lower-degree data, determines every four-edge support-forest count.\n\nLet $T$ and $T'$ be finite simple trees on the same number $n\\ge 4$ of vertices. Suppose all of the following hold.\n\n1. Their Laplacian characteristic polynomials over $\\mathbb Z$ coincide.\n2. $N_F(T)=N_F(T')$ for every forest $F$ with no isolated vertices and at most three edges, including disconnected forests.\n3. $M_r^{(2)}(T)=M_r^{(2)}(T')$ for each $r\\in\\{2,3,4\\}$.\n\nMust $N_F(T)=N_F(T')$ hold for every forest $F$ with no isolated vertices and exactly four edges?",
+          "title": "Do unweighted fourth moments determine four-edge forest counts in trees?",
+          "value": "This question tests whether the cubic recovery theorem extends to the four-edge support counts from unweighted moments through order four."
+        },
+        "zh": {
+          "statement": "Shapiro 在展望第 1 项的反演子问中提出，无权四阶矩连同拉普拉斯谱数据及低阶数据，是否能确定每一种四条边的支撑森林的计数。\n\n设 $T$ 和 $T'$ 是顶点数相同的有限简单树，且顶点数为 $n\\ge 4$。假设下列条件均成立。\n\n1. 两棵树的拉普拉斯矩阵在 $\\mathbb Z$ 上的特征多项式相同。\n2. 对每个没有孤立顶点且至多有三条边的森林 $F$，均有 $N_F(T)=N_F(T')$。这里包括不连通的森林。\n3. 对每个 $r\\in\\{2,3,4\\}$，均有 $M_r^{(2)}(T)=M_r^{(2)}(T')$。\n\n是否对每个没有孤立顶点且恰有四条边的森林 $F$，都有 $N_F(T)=N_F(T')$？",
+          "title": "无权四阶矩能确定树中的四边森林计数吗？",
+          "value": "本题检验三阶反演结论能否推广至四阶，即利用截至四阶的无权矩恢复每种四边支撑森林的计数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Boris Shapiro"
+        ],
+        "locator": "arXiv:2605.17501v2. Section 12, page 13, Outlook item 1, inversion question. Equation (6.2), Section 6.1 and Theorem 7 specify the moments, support counts and cubic data.",
+        "path": "README.md",
+        "prior_credit": "Boris Shapiro posed the question and proved the cubic inversion theorem. The Trureturing formalization supplies a counterexample on twelve vertices.",
+        "revision": "46fcd4239b7286635deb5dafdf522c02480d0b64",
+        "sha256": "6d125a8de2e01d191ed70cf8510fee6f37667404a6ecd5ede9baeeb51014364d"
+      },
+      "state": "preparing",
+      "target_digest": "44bb677bad81240c1eeb4378f2c0a8055029529fa7324ffd03c6193c33c4ab08"
+    }
+  }
 }
