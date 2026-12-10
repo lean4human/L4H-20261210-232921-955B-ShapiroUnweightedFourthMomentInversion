@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $T$ and $T'$ be finite simple trees on the same number $n\\ge 4$ of vertices. Suppose all of the following hold.",
+      "id": "tree-domain",
+      "lean_fragment": "  exact ∀ (n : ℕ), 4 ≤ n → ∀ (T T' : SimpleGraph (Fin n)), T.IsTree → T'.IsTree →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. Their Laplacian characteristic polynomials over $\\mathbb Z$ coincide.",
+      "id": "laplacian-data",
+      "lean_fragment": "    (T.lapMatrix ℤ).charpoly = (T'.lapMatrix ℤ).charpoly →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a graph $G$ and a forest $F$ with no isolated vertices, $N_F(G)$ counts subsets $S\\subseteq E(G)$ whose graph, with edge set $S$ and vertex set consisting of the endpoints of $S$, is isomorphic to $F$. Ambient edges outside $S$ are ignored.",
+      "id": "support-count-definition",
+      "lean_fragment": "def ShapiroQuarticInversion.endpointSet {n : ℕ}\n    (edges : Finset (Sym2 (Fin n))) : Finset (Fin n) :=\n  edges.biUnion Sym2.toFinset\n\ndef ShapiroQuarticInversion.endpointGraph {n : ℕ}\n    (edges : Finset (Sym2 (Fin n))) :\n    SimpleGraph {v : Fin n // v ∈ ShapiroQuarticInversion.endpointSet edges} :=\n  (SimpleGraph.fromEdgeSet (edges : Set (Sym2 (Fin n)))).induce\n    (ShapiroQuarticInversion.endpointSet edges : Set (Fin n))\n\nnoncomputable def ShapiroQuarticInversion.supportCount {n h : ℕ}\n    (G : SimpleGraph (Fin n)) (F : SimpleGraph (Fin h)) : ℕ := by\n  classical\n  exact (G.edgeFinset.powerset.filter fun edges =>\n    Nonempty (ShapiroQuarticInversion.endpointGraph edges ≃g F)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For an edge $e$, let $\\tau_e$ be the transposition of its endpoints. Let $c_1(\\sigma)$ and $c_2(\\sigma)$ count fixed points and two-cycles of a permutation $\\sigma$ of the full vertex set. The unweighted moment is\n$$\nM_r^{(2)}(G)=\\sum_{(e_1,\\ldots,e_r)\\in E(G)^r}\n\\left(\\binom{c_1(\\sigma)}{2}+c_2(\\sigma)-c_1(\\sigma)\\right),\n\\qquad \\sigma=\\tau_{e_1}\\cdots\\tau_{e_r}.\n$$\nThe sum runs over ordered edge tuples with repetitions allowed.",
+      "id": "edge-word-moment-definition",
+      "lean_fragment": "def ShapiroQuarticInversion.fixedPoints {n : ℕ} (σ : Equiv.Perm (Fin n)) : ℕ :=\n  (Finset.univ.filter fun v => σ v = v).card\n\ndef ShapiroQuarticInversion.twoCycles {n : ℕ} (σ : Equiv.Perm (Fin n)) : ℕ :=\n  σ.cycleType.count 2\n\ndef ShapiroQuarticInversion.character {n : ℕ} (σ : Equiv.Perm (Fin n)) : ℤ :=\n  ((ShapiroQuarticInversion.fixedPoints σ).choose 2 : ℤ) +\n    (ShapiroQuarticInversion.twoCycles σ : ℤ) -\n    (ShapiroQuarticInversion.fixedPoints σ : ℤ)\n\ndef ShapiroQuarticInversion.edgeSwap {n : ℕ} : Sym2 (Fin n) → Equiv.Perm (Fin n) :=\n  Sym2.lift ⟨Equiv.swap, Equiv.swap_comm⟩\n\nnoncomputable def ShapiroQuarticInversion.moment {n : ℕ}\n    (G : SimpleGraph (Fin n)) (r : ℕ) : ℤ := by\n  classical\n  exact ∑ w : Fin r → G.edgeFinset,\n    ShapiroQuarticInversion.character\n      ((List.ofFn fun i => ShapiroQuarticInversion.edgeSwap (w i).val).prod)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. $N_F(T)=N_F(T')$ for every forest $F$ with no isolated vertices and at most three edges, including disconnected forests.",
+      "id": "lower-support-data",
+      "lean_fragment": "    (∀ (h : ℕ) (F : SimpleGraph (Fin h)), ShapiroQuarticInversion.noIsolated F → F.IsAcyclic →\n      F.edgeFinset.card ≤ 3 →\n      ShapiroQuarticInversion.supportCount T F = ShapiroQuarticInversion.supportCount T' F) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "3. $M_r^{(2)}(T)=M_r^{(2)}(T')$ for each $r\\in\\{2,3,4\\}$.",
+      "id": "moment-orders",
+      "lean_fragment": "    (∀ r ∈ ({2, 3, 4} : Finset ℕ),\n      ShapiroQuarticInversion.moment T r = ShapiroQuarticInversion.moment T' r) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must $N_F(T)=N_F(T')$ hold for every forest $F$ with no isolated vertices and exactly four edges?",
+      "id": "quartic-inversion",
+      "lean_fragment": "    ∀ (h : ℕ) (F : SimpleGraph (Fin h)), ShapiroQuarticInversion.noIsolated F → F.IsAcyclic →\n      F.edgeFinset.card = 4 →\n      ShapiroQuarticInversion.supportCount T F = ShapiroQuarticInversion.supportCount T' F",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-46fcd4239b7286635deb5dafdf522c02480d0b64",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target formalizes the determination question as a universal implication between two trees on vertex sets of the same size. The cited formal disproof certifies that every input agrees for a pair of twelve-vertex trees whose four-edge path counts differ.",
+      "credit": "Boris Shapiro posed the inversion question in Outlook item one of the August 2026 revision and proved the preceding cubic inversion theorem. Trureturing supplied the formal twelve-vertex counterexample in the cited fixed Lean declaration.",
+      "motivation": "Shapiro's cubic inversion recovers each three-edge support-forest count from the Laplacian spectrum and the cubic moment. The fourth-order question asks whether adding the unweighted fourth moment recovers each four-edge count once those lower-order data are fixed.",
+      "statement": "In the inversion part of Outlook item 1, Shapiro asks whether the unweighted fourth moment, together with Laplacian and lower-degree data, determines every four-edge support-forest count.\n\nLet $T$ and $T'$ be finite simple trees on the same number $n\\ge 4$ of vertices. Suppose all of the following hold.\n\n1. Their Laplacian characteristic polynomials over $\\mathbb Z$ coincide.\n2. $N_F(T)=N_F(T')$ for every forest $F$ with no isolated vertices and at most three edges, including disconnected forests.\n3. $M_r^{(2)}(T)=M_r^{(2)}(T')$ for each $r\\in\\{2,3,4\\}$.\n\nMust $N_F(T)=N_F(T')$ hold for every forest $F$ with no isolated vertices and exactly four edges?",
+      "title": "Do unweighted fourth moments determine four-edge forest counts in trees?"
+    },
+    "zh": {
+      "contribution": "冻结目标用两棵同阶树之间的全称蕴涵表达逐项确定性。所引的形式化否证验证了两棵十二顶点树满足全部数据相等的前提，但四条边的路径计数分别为十二和十。",
+      "credit": "Boris Shapiro 在二〇二六年八月版论文的展望第一项提出反演问题，并在前文证明三阶反演定理。Trureturing 在所引的固定 Lean 声明中给出两棵十二顶点树组成的形式化反例。",
+      "motivation": "Shapiro 的三阶反演定理表明，拉普拉斯谱和无权三阶矩共同确定每一种三边支撑森林的计数。四阶反演问题询问，在固定这些低阶数据之后，加入无权四阶矩能否确定每一种四边支撑森林的计数。",
+      "statement": "Shapiro 在展望第 1 项的反演子问中提出，无权四阶矩连同拉普拉斯谱数据及低阶数据，是否能确定每一种四条边的支撑森林的计数。\n\n设 $T$ 和 $T'$ 是顶点数相同的有限简单树，且顶点数为 $n\\ge 4$。假设下列条件均成立。\n\n1. 两棵树的拉普拉斯矩阵在 $\\mathbb Z$ 上的特征多项式相同。\n2. 对每个没有孤立顶点且至多有三条边的森林 $F$，均有 $N_F(T)=N_F(T')$。这里包括不连通的森林。\n3. 对每个 $r\\in\\{2,3,4\\}$，均有 $M_r^{(2)}(T)=M_r^{(2)}(T')$。\n\n是否对每个没有孤立顶点且恰有四条边的森林 $F$，都有 $N_F(T)=N_F(T')$？",
+      "title": "无权四阶矩能确定树中的四边森林计数吗？"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-232921-955B-ShapiroUnweightedFourthMomentInversion",
+  "review_scope": {
+    "boundary_cases": "The paper fixes order at least four for this representation. At order four a tree has only three edges, so every four-edge support count is zero. The empty zero-edge forest contributes one to each tree and unmatched forest types contribute zero.",
+    "correspondence": {
+      "conclusion": "Every finite acyclic graph without isolated vertices and with exactly four edges is required to have equal support counts in the two trees. The quantifier includes disconnected forests and forests too large to occur in either tree.",
+      "correspondence": "For fixed order, determination by the stated invariant data is equivalent to equal counts on every pair with equal data. Sections 7 and 8 and Theorem 7 justify spelling out the redundant lower data in the hypotheses. The integer characteristic polynomial records the full Laplacian spectrum with multiplicities.",
+      "definitions": "Section 6 gives endpoint transpositions, fixed-point and two-cycle counts, and the character sum over all ordered edge words. Section 6.1 defines a support count by edge subsets and the graph on their endpoints.",
+      "hypotheses": "The quantifiers range over two finite simple trees of the same order, at least four. The trees share an integer Laplacian characteristic polynomial, every support count through three edges, and the unweighted moments of orders two, three and four. The lower counts and the second moment are determined by the common order, the Laplacian spectrum and the cubic moment.",
+      "reviewer": "site-review-vw3ArqXu7KHJuNPXO2Cie-ya56Vwb6dYugH1l_AkpIE",
+      "scope": "The reviewed proposition covers the inversion clause of Outlook item one. The first clause separately requests an explicit closed formula for the unweighted fourth moment. The earlier weighted reconstruction and the two conjectures using all moments have distinct data and conclusions.",
+      "source_statement": "Shapiro's August 2026 revision identifies four-edge support forests as the first unresolved inversion step in Section 9. The second clause of Outlook item one asks to invert the unweighted fourth moment modulo Laplacian and cubic data."
+    },
+    "dependencies": "The frozen target uses Mathlib graph, Laplacian and characteristic polynomial definitions and local support and moment definitions. Sections 6 through 8 justify the source interpretation. The separately cited Trureturing declaration supplies the disproof.",
+    "domains": "Tree and forest vertices are finite initial segments, which represent finite vertex sets up to relabelling. Edge subsets and support counts are finite, and the character values and moment sums are integers.",
+    "nonvacuity": "A tree paired with itself satisfies the hypotheses. The registered disproof also certifies a pair of distinct twelve-vertex trees satisfying them with unequal four-edge path counts.",
+    "preparer": "site-publication-46fcd4239b7286635deb5dafdf522c02480d0b64",
+    "reviewer": "site-review-vw3ArqXu7KHJuNPXO2Cie-ya56Vwb6dYugH1l_AkpIE",
+    "source_sha256": "6d125a8de2e01d191ed70cf8510fee6f37667404a6ecd5ede9baeeb51014364d",
+    "target_digest": "44bb677bad81240c1eeb4378f2c0a8055029529fa7324ffd03c6193c33c4ab08"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Boris Shapiro"
+    ],
+    "locator": "arXiv:2605.17501v2. Section 12, page 13, Outlook item 1, inversion question. Equation (6.2), Section 6.1 and Theorem 7 specify the moments, support counts and cubic data.",
+    "path": "README.md",
+    "prior_credit": "Boris Shapiro posed the question and proved the cubic inversion theorem. The Trureturing formalization supplies a counterexample on twelve vertices.",
+    "revision": "46fcd4239b7286635deb5dafdf522c02480d0b64",
+    "sha256": "6d125a8de2e01d191ed70cf8510fee6f37667404a6ecd5ede9baeeb51014364d"
+  },
+  "source_digest": "6d125a8de2e01d191ed70cf8510fee6f37667404a6ecd5ede9baeeb51014364d",
+  "sources": {
+    "README.md": {
+      "sha256": "6d125a8de2e01d191ed70cf8510fee6f37667404a6ecd5ede9baeeb51014364d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.LapMatrix\nimport Mathlib.Combinatorics.SimpleGraph.Acyclic\nimport Mathlib.LinearAlgebra.Matrix.Charpoly.Basic\n\nopen scoped BigOperators\n\ndef ShapiroQuarticInversion.endpointSet {n : ℕ}\n    (edges : Finset (Sym2 (Fin n))) : Finset (Fin n) :=\n  edges.biUnion Sym2.toFinset\n\ndef ShapiroQuarticInversion.endpointGraph {n : ℕ}\n    (edges : Finset (Sym2 (Fin n))) :\n    SimpleGraph {v : Fin n // v ∈ ShapiroQuarticInversion.endpointSet edges} :=\n  (SimpleGraph.fromEdgeSet (edges : Set (Sym2 (Fin n)))).induce\n    (ShapiroQuarticInversion.endpointSet edges : Set (Fin n))\n\nnoncomputable def ShapiroQuarticInversion.supportCount {n h : ℕ}\n    (G : SimpleGraph (Fin n)) (F : SimpleGraph (Fin h)) : ℕ := by\n  classical\n  exact (G.edgeFinset.powerset.filter fun edges =>\n    Nonempty (ShapiroQuarticInversion.endpointGraph edges ≃g F)).card\n\ndef ShapiroQuarticInversion.fixedPoints {n : ℕ} (σ : Equiv.Perm (Fin n)) : ℕ :=\n  (Finset.univ.filter fun v => σ v = v).card\n\ndef ShapiroQuarticInversion.twoCycles {n : ℕ} (σ : Equiv.Perm (Fin n)) : ℕ :=\n  σ.cycleType.count 2\n\ndef ShapiroQuarticInversion.character {n : ℕ} (σ : Equiv.Perm (Fin n)) : ℤ :=\n  ((ShapiroQuarticInversion.fixedPoints σ).choose 2 : ℤ) +\n    (ShapiroQuarticInversion.twoCycles σ : ℤ) -\n    (ShapiroQuarticInversion.fixedPoints σ : ℤ)\n\ndef ShapiroQuarticInversion.edgeSwap {n : ℕ} : Sym2 (Fin n) → Equiv.Perm (Fin n) :=\n  Sym2.lift ⟨Equiv.swap, Equiv.swap_comm⟩\n\nnoncomputable def ShapiroQuarticInversion.moment {n : ℕ}\n    (G : SimpleGraph (Fin n)) (r : ℕ) : ℤ := by\n  classical\n  exact ∑ w : Fin r → G.edgeFinset,\n    ShapiroQuarticInversion.character\n      ((List.ofFn fun i => ShapiroQuarticInversion.edgeSwap (w i).val).prod)\n\ndef ShapiroQuarticInversion.noIsolated {n : ℕ} (G : SimpleGraph (Fin n)) : Prop :=\n  ∀ v, ∃ w, G.Adj v w\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact ∀ (n : ℕ), 4 ≤ n → ∀ (T T' : SimpleGraph (Fin n)), T.IsTree → T'.IsTree →\n    (T.lapMatrix ℤ).charpoly = (T'.lapMatrix ℤ).charpoly →\n    (∀ (h : ℕ) (F : SimpleGraph (Fin h)), ShapiroQuarticInversion.noIsolated F → F.IsAcyclic →\n      F.edgeFinset.card ≤ 3 →\n      ShapiroQuarticInversion.supportCount T F = ShapiroQuarticInversion.supportCount T' F) →\n    (∀ r ∈ ({2, 3, 4} : Finset ℕ),\n      ShapiroQuarticInversion.moment T r = ShapiroQuarticInversion.moment T' r) →\n    ∀ (h : ℕ) (F : SimpleGraph (Fin h)), ShapiroQuarticInversion.noIsolated F → F.IsAcyclic →\n      F.edgeFinset.card = 4 →\n      ShapiroQuarticInversion.supportCount T F = ShapiroQuarticInversion.supportCount T' F\n",
+    "state": "preparing",
+    "target_digest": "44bb677bad81240c1eeb4378f2c0a8055029529fa7324ffd03c6193c33c4ab08"
+  },
+  "target_id": "proposition"
+}

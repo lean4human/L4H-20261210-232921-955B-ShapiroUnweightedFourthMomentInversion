@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The order four boundary is permitted in Shapiro's representation and is included by the weak inequality.",
+      "clause": "tree-domain",
+      "conclusion": "The remaining premises and the forest-count conclusion apply to every pair of trees in this domain.",
+      "definitions": "Mathlib simple graphs encode undirected loopless graphs. Each of the two tree predicates imposes the tree condition.",
+      "dependencies": "Section 1 sets the order convention and Section 8 states cubic inversion for trees of this order.",
+      "hypotheses": "The shared vertex type fixes the same order for both trees, and each tree assumption is an explicit premise.",
+      "nonvacuity": "Finite path trees exist at every permitted order and can be paired with themselves to meet all equalities.",
+      "quantifiers": "Every natural order at least four is quantified first, followed by both graphs on that common finite vertex type.",
+      "scope_and_credit": "This domain is the tree setting of Boris Shapiro's degree-by-degree inversion program in Sections 8 and 9.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The full polynomial retains the zero eigenvalue and includes all other eigenvalues with their multiplicities.",
+      "clause": "laplacian-data",
+      "conclusion": "The implication may use the entire Laplacian spectrum while deciding whether the four-edge counts are determined.",
+      "definitions": "The graph Laplacian is the degree matrix minus adjacency. Its monic characteristic polynomial encodes the eigenvalues with their multiplicities.",
+      "dependencies": "Section 3 defines the Laplacian, and Theorem 7 uses its spectrum as input to cubic inversion.",
+      "hypotheses": "Equality of the integer Laplacian characteristic polynomials supplies the shared Laplacian spectral data.",
+      "nonvacuity": "The common Laplacian polynomial is automatic for a tree paired with itself and holds for the registered witness pair.",
+      "quantifiers": "The equality applies to the two trees already chosen on the same finite vertex type.",
+      "scope_and_credit": "Using the integer polynomial is a faithful encoding of the Laplacian data named by Shapiro in Outlook item one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty subset has the empty endpoint graph. A pattern with no matching subset has count zero.",
+      "clause": "support-count-definition",
+      "conclusion": "Every qualifying edge subset is counted once by cardinality of the filtered powerset. Isomorphism is an existence test.",
+      "definitions": "The vertex set is the union of the chosen edges' endpoints. The selected-edge graph on that set is tested for isomorphism to the pattern.",
+      "dependencies": "Section 6.1 defines the support subgraph and its count. Mathlib supplies the powerset, edge-set graph and graph isomorphism.",
+      "hypotheses": "The target applies the count to acyclic patterns without isolated vertices, as supplied separately in the implication.",
+      "nonvacuity": "For a one-edge pattern each edge contributes one qualifying subset, independently of edges elsewhere in the graph.",
+      "quantifiers": "The count ranges over all subsets of the ambient edge set for any fixed finite host graph and finite pattern.",
+      "scope_and_credit": "The definition follows Shapiro's support convention using selected edges. Ambient edges outside that selection are ignored.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Vertices untouched by the word contribute as fixed points. Repeated swaps can produce additional fixed points or the identity.",
+      "clause": "edge-word-moment-definition",
+      "conclusion": "The integer sum is the unweighted moment of the component whose partition consists of the vertex count minus two followed by two.",
+      "definitions": "Each selected edge swaps its endpoints. The character is the binomial coefficient of the fixed-point count with two, plus the two-cycle count, minus the fixed-point count.",
+      "dependencies": "Section 6, equations six point one through six point three, identifies the character sum with the trace of the corresponding operator power.",
+      "hypotheses": "The permutation acts on all vertices and a word can use the same edge in multiple positions. There are no edge-weight variables.",
+      "nonvacuity": "Every tree in the stated range has edges and therefore has ordered edge words at each required order.",
+      "quantifiers": "For a graph and an order, the moment sums over every function from the ordered positions into its edge set.",
+      "scope_and_credit": "The target uses Shapiro's unweighted trace convention. The independent weighted variables occur in Section 6.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The edge bound includes zero through three. The only eligible zero-edge pattern is empty and its count is one.",
+      "clause": "lower-support-data",
+      "conclusion": "The same full lower-order support profile is available as given data for the attempted quartic inversion.",
+      "definitions": "A support pattern is required to be acyclic and to give every vertex a neighbor, permitting several components.",
+      "dependencies": "Section 8 gives the two-edge path count from Laplacian data and Theorem 7 recovers all three-edge counts. The two-edge matching count is the total number of edge pairs less the adjacent pairs.",
+      "hypotheses": "Each eligible pattern with at most three edges has equal support counts in the two trees.",
+      "nonvacuity": "The lower profile includes the one-edge pattern and the disconnected three-edge patterns of Theorem 7.",
+      "quantifiers": "For every natural vertex count and each simple graph on that finite set, the forest and edge premises are tested.",
+      "scope_and_credit": "The clause makes explicit the lower counts supplied by Shapiro's Laplacian and cubic data, including all disconnected types.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first moment is determined by the shared order for trees. Moments of degree higher than four are outside this clause.",
+      "clause": "moment-orders",
+      "conclusion": "The inversion consequently has the scalar fourth moment available in addition to the given data through degree three.",
+      "definitions": "Each compared quantity is the unweighted integer edge-word moment on the whole vertex set.",
+      "dependencies": "Section 7.1 and Section 8 make the quadratic datum redundant given the Laplacian and the shared order. Outlook item one calls for the unweighted quartic datum.",
+      "hypotheses": "The quadratic, cubic and quartic moments of the two trees agree order by order.",
+      "nonvacuity": "The registered witness pair has common moments of 3164, 26730 and 234836 at these three orders.",
+      "quantifiers": "Equality is required separately at each of the three natural-number orders two, three and four.",
+      "scope_and_credit": "This implements the unweighted degree-four step after Shapiro's complete cubic inversion. It uses a single fourth-order scalar.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Disconnected four-edge types are included. At tree order four every four-edge count is zero.",
+      "clause": "quartic-inversion",
+      "conclusion": "The same four-edge pattern must have equal support counts in both trees whenever the common-data premises hold.",
+      "definitions": "An eligible pattern has no isolated vertices, is acyclic and has exactly four edges.",
+      "dependencies": "The count definition is from Section 6.1 and the fourth-order recovery question is explicitly posed in Section 9 and Outlook item one.",
+      "hypotheses": "The tree, Laplacian, lower-support and moment premises all precede this final universal count comparison.",
+      "nonvacuity": "The registered five-vertex path occurs as a four-edge support in each witness tree, with counts twelve and ten.",
+      "quantifiers": "Every natural forest order and every finite simple graph of that order is quantified subject to the three pattern conditions.",
+      "scope_and_credit": "Shapiro posed this inversion clause. The separately cited Trureturing result refutes it by a pair meeting every premise.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "23d5b000d7dc68870b19a587618e422ed8be4bb5bae5e06a79c5844eeeace29d",
+  "repository": "lean4human/L4H-20261210-232921-955B-ShapiroUnweightedFourthMomentInversion",
+  "reviewer_operation": "site-review-vw3ArqXu7KHJuNPXO2Cie-ya56Vwb6dYugH1l_AkpIE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section 9 and Outlook item one pose the four-edge inversion question for trees, and Sections 6 through 8 supply the edge-word formula, endpoint support counts, and the lower data. The frozen statement and its Lean target cover the domain, all common data, and the equality demanded for every eligible four-edge forest. The explicit closed formula is separately requested by the first clause of Outlook item one.",
+  "source_digest": "6d125a8de2e01d191ed70cf8510fee6f37667404a6ecd5ede9baeeb51014364d",
+  "target_id": "proposition"
+}
