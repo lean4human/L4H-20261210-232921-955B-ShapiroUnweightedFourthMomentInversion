@@ -24,6 +24,30 @@
           "value": "本题检验三阶反演结论能否推广至四阶，即利用截至四阶的无权矩恢复每种四边支撑森林的计数。"
         }
       },
+      "review": {
+        "boundary_cases": "The paper fixes order at least four for this representation. At order four a tree has only three edges, so every four-edge support count is zero. The empty zero-edge forest contributes one to each tree and unmatched forest types contribute zero.",
+        "correspondence": {
+          "conclusion": "Every finite acyclic graph without isolated vertices and with exactly four edges is required to have equal support counts in the two trees. The quantifier includes disconnected forests and forests too large to occur in either tree.",
+          "correspondence": "For fixed order, determination by the stated invariant data is equivalent to equal counts on every pair with equal data. Sections 7 and 8 and Theorem 7 justify spelling out the redundant lower data in the hypotheses. The integer characteristic polynomial records the full Laplacian spectrum with multiplicities.",
+          "definitions": "Section 6 gives endpoint transpositions, fixed-point and two-cycle counts, and the character sum over all ordered edge words. Section 6.1 defines a support count by edge subsets and the graph on their endpoints.",
+          "hypotheses": "The quantifiers range over two finite simple trees of the same order, at least four. The trees share an integer Laplacian characteristic polynomial, every support count through three edges, and the unweighted moments of orders two, three and four. The lower counts and the second moment are determined by the common order, the Laplacian spectrum and the cubic moment.",
+          "reviewer": "site-review-vw3ArqXu7KHJuNPXO2Cie-ya56Vwb6dYugH1l_AkpIE",
+          "scope": "The reviewed proposition covers the inversion clause of Outlook item one. The first clause separately requests an explicit closed formula for the unweighted fourth moment. The earlier weighted reconstruction and the two conjectures using all moments have distinct data and conclusions.",
+          "source_statement": "Shapiro's August 2026 revision identifies four-edge support forests as the first unresolved inversion step in Section 9. The second clause of Outlook item one asks to invert the unweighted fourth moment modulo Laplacian and cubic data."
+        },
+        "dependencies": "The frozen target uses Mathlib graph, Laplacian and characteristic polynomial definitions and local support and moment definitions. Sections 6 through 8 justify the source interpretation. The separately cited Trureturing declaration supplies the disproof.",
+        "domains": "Tree and forest vertices are finite initial segments, which represent finite vertex sets up to relabelling. Edge subsets and support counts are finite, and the character values and moment sums are integers.",
+        "evidence": {
+          "audit_sha256": "edd8685bb398a304f5be7d895901ddc099086164d17ece4e1b1227a97b913cff",
+          "owner_pull_request": 1,
+          "proposal_sha256": "23d5b000d7dc68870b19a587618e422ed8be4bb5bae5e06a79c5844eeeace29d"
+        },
+        "nonvacuity": "A tree paired with itself satisfies the hypotheses. The registered disproof also certifies a pair of distinct twelve-vertex trees satisfying them with unequal four-edge path counts.",
+        "preparer": "site-publication-46fcd4239b7286635deb5dafdf522c02480d0b64",
+        "reviewer": "site-review-vw3ArqXu7KHJuNPXO2Cie-ya56Vwb6dYugH1l_AkpIE",
+        "source_sha256": "6d125a8de2e01d191ed70cf8510fee6f37667404a6ecd5ede9baeeb51014364d",
+        "target_digest": "44bb677bad81240c1eeb4378f2c0a8055029529fa7324ffd03c6193c33c4ab08"
+      },
       "source": {
         "authors": [
           "Boris Shapiro"
@@ -34,7 +58,7 @@
         "revision": "46fcd4239b7286635deb5dafdf522c02480d0b64",
         "sha256": "6d125a8de2e01d191ed70cf8510fee6f37667404a6ecd5ede9baeeb51014364d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "44bb677bad81240c1eeb4378f2c0a8055029529fa7324ffd03c6193c33c4ab08"
     }
   }
